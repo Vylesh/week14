@@ -151,3 +151,37 @@ print(f"Players: {len(players):,}")
 print(f"Once: {once:,}")
 print(f"Percent Once: {percent_once:.1f}%")
 c.block()
+WR = header.index("white_rating")
+BR = header.index("black_rating")
+
+decisive = 0
+upsets = 0
+for game in games:
+    winner = game[W]
+    white = int(game[WR])
+    black = int(game[BR])
+    if winner != "draw":
+        decisive += 1
+        if  (winner == "white" and white < black) or \
+            (winner == "black" and black < white):
+            upsets += 1
+
+print(f"{upsets:,} of {decisive:,}")
+print(f"{upsets / decisive * 100:.1f}%")
+c.block()
+greater = 0
+greater_upset = 0
+for game in games:
+    winner = game[W]
+    gap = int(game[WR]) - int(game[BR])
+    if winner != "draw" and (gap >= 300 or gap <= -300):
+        greater += 1
+        if winner == "white" and gap <= -300:
+            greater_upset += 1
+        if winner == "black" and gap >= 300:
+            greater_upset += 1
+
+print(f"Big gap games : {greater:,}")
+print(f"Big upset games : {greater_upset:,}")
+print(f"Percent :  {greater_upset/greater*100:.1f}%")
+c.block()
