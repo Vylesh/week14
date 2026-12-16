@@ -4,3 +4,7 @@ lichess_games.csv
 .idea/misc.xml
 
 .idea/week14.iml
+
+.idea/dataSources.local.xml
+
+.idea/workspace.xml
