@@ -22,12 +22,12 @@ for game in games:
     else:
         wins[side] = 1
 print(wins)
-
+c.block()
 for side in wins:
     percent = wins[side] / len(games) * 100
-print(f"{side:<6} {wins[side]:>7,} {percent:5.1f}%")
-
-v = header.index("victory_status")
+    print(f"{side:<6} {wins[side]:>7,} {percent:5.1f}%")
+c.block()
+V = header.index("victory_status")
 ends = {}
 
 for game in games:
@@ -37,8 +37,8 @@ for game in games:
     else:
         ends[sided] = 1
 print(ends)
-
+c.block()
 for sided in ends:
     percentage_ends = ends[sided] / len(games) * 100
     print(f"{sided:<10} {ends[sided]:>7,} {percentage_ends:5.1f}%")
-    
+c.block()
