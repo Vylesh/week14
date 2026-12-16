@@ -1,5 +1,5 @@
 import clear as c
-
+import functions as func
 games = []
 with open("lichess_games.csv", "r") as f:
     for line in f:
@@ -102,4 +102,27 @@ for i in range(3):
     count, move = pairs_rare[i]
     print(f"{i + 1}, {move:<4} {count:>6}")
 
+c.block()
+
+O = header.index("opening_name")
+
+white_wins = {}
+black_wins = {}
+for game in games:
+    opening = game[O]
+    if game[W] == "white":
+        if opening in white_wins:
+            white_wins[opening] += 1
+        else:
+            white_wins[opening] = 1
+    if game[W] == "black":
+        if opening in black_wins:
+            black_wins[opening] += 1
+        else:
+            black_wins[opening] = 1
+
+print("WHITE")
+func.top(white_wins,3)
+print("BLACK")
+func.top(black_wins,3)
 c.block()
