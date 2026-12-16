@@ -26,3 +26,19 @@ print(wins)
 for side in wins:
     percent = wins[side] / len(games) * 100
 print(f"{side:<6} {wins[side]:>7,} {percent:5.1f}%")
+
+v = header.index("victory_status")
+ends = {}
+
+for game in games:
+    sided = game[V]
+    if sided in ends:
+        ends[sided] = ends[sided] + 1
+    else:
+        ends[sided] = 1
+print(ends)
+
+for sided in ends:
+    percentage_ends = ends[sided] / len(games) * 100
+    print(f"{sided:<10} {ends[sided]:>7,} {percentage_ends:5.1f}%")
+    
