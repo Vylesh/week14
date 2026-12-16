@@ -42,3 +42,19 @@ for sided in ends:
     percentage_ends = ends[sided] / len(games) * 100
     print(f"{sided:<10} {ends[sided]:>7,} {percentage_ends:5.1f}%")
 c.block()
+T = header.index("turns")
+total = 0
+shortest = int(games[0][T])
+longest = int(games[0][T])
+for game in games:
+    turns = int(game[T])
+    total = total + turns
+    if turns < shortest:
+        shortest = turns
+    if turns > longest:
+        longest = turns
+
+print(f"Average: {total / len(games):.1f}")
+print(f"Shortest: {shortest}")
+print(f"Longest: {longest}")
+c.block()
