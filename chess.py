@@ -58,3 +58,13 @@ print(f"Average: {total / len(games):.1f}")
 print(f"Shortest: {shortest}")
 print(f"Longest: {longest}")
 c.block()
+short = {}
+for game in games:
+    if int(game[T]) <= 5:
+        sider = game[V]
+        if sider in short:
+            short[sider] = short[sider] + 1
+        else:
+            short[sider] = 1
+
+print(short)
