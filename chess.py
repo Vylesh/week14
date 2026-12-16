@@ -126,3 +126,28 @@ func.top(white_wins,3)
 print("BLACK")
 func.top(black_wins,3)
 c.block()
+
+WI = header.index("white_id")
+BI = header.index("black_id")
+
+players = {}
+for game in games:
+    for name in (game[WI], game[BI]):
+        if name in players:
+            players[name] += 1
+        else:
+            players[name] = 1
+
+print(len(players))
+func.top(players,5)
+c.block()
+once = 0
+for name in players:
+    if players[name] == 1:
+        once += 1
+
+percent_once = once / len(players) * 100
+print(f"Players: {len(players):,}")
+print(f"Once: {once:,}")
+print(f"Percent Once: {percent_once:.1f}%")
+c.block()
